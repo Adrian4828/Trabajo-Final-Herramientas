@@ -1,0 +1,13 @@
+services:
+  mass-expiry-system:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tiendas-mass-vencimientos
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
