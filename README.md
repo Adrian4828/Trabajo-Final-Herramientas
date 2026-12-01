@@ -1,6 +1,6 @@
 # Tiendas Mass - Sistema Inteligente de Gestión de Vencimientos
 
-Sistema de gestión de inventario y control de vencimientos con prevención de mermas mediante **Streamlit**, **Google Gemini** y un **Bot de Telegram** (además de flujo exportado para **n8n**).
+Sistema de gestión de inventario y control de vencimientos con prevención de mermas mediante **Streamlit**, **Google Gemini** y un **Bot de Telegram**, empaquetado con **Docker** y validado con **GitHub Actions**.
 
 ## Requisitos previos
 
