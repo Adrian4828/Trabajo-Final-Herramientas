@@ -31,7 +31,8 @@ def _get_client() -> genai.Client:
             "No se encontró la variable de entorno GEMINI_API_KEY. "
             "Configúrala en el archivo .env o en las variables de entorno del sistema."
         )
-    return genai.Client(api_key=api_key)
+    # system_instruction solo está disponible en v1beta; desde google-genai 3.x el SDK usa v1 por defecto.
+    return genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
 
 
 def is_gemini_configured() -> bool:
@@ -50,6 +51,8 @@ def _generate(prompt: str, temperature: float = 0.25) -> str:
             system_instruction=SYSTEM_INSTRUCTION,
             temperature=temperature,
             max_output_tokens=1600,
+            # Sin "thinking": en gemini-2.5-flash consumía casi todo max_output_tokens y cortaba la respuesta.
+            thinking_config=types.ThinkingConfig(thinking_budget=0),
         ),
     )
     return (response.text or "").strip()
